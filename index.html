@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mujeres destacadas en la historia durante el feminismo</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f9e7f6, #e6e0fa);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-size: cover;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #9b59b6, #8e44ad);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 1rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      color: #7d3c98;
+      margin-top: 1rem;
+    }
+
+    /* Pequeño recuadro verde claro detrás del texto */
+    .card p {
+      font-size: 0.95rem;
+      color: #555;
+      background-color: rgba(155, 230, 190, 0.25);
+      border-radius: 10px;
+      padding: 0.6rem;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #8e44ad;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #732d91;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 15px;
+      max-width: 600px;
+      text-align: center;
+      position: relative;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .close-btn {
+      background-color: #9b59b6;
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    .divider {
+      width: 80%;
+      height: 3px;
+      background: linear-gradient(90deg, #9b59b6, #27ae60);
+      margin: 2rem auto;
+      border-radius: 2px;
+    }
+
+    /* Recuadro suave para la frase principal */
+    .quote {
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #444;
+      background-color: rgba(255, 255, 255, 0.5);
+      border: 2px solid rgba(155, 89, 182, 0.15);
+      border-radius: 12px;
+      padding: 1rem;
+      width: 80%;
+      margin: 0 auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    /* Frase final destacada */
+    .tribute {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: #27ae60;
+      margin-top: 1rem;
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border: 2px solid #27ae60;
+      border-radius: 15px;
+      background-color: rgba(39, 174, 96, 0.1);
+      position: relative;
+    }
+
+    .tribute::before, .tribute::after {
+      content: "♀";
+      color: #7d3c98;
+      font-size: 1.2rem;
+      margin: 0 0.5rem;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>Mujeres destacadas en la historia durante el feminismo</header>
+
+  <div class="container">
+
+    <div class="card">
+      <img src="img/2019_40_simone_de_beauvoir.jpg" alt="Simone de Beauvoir">
+      <h3>Simone de Beauvoir</h3>
+      <p>Filósofa y escritora francesa, autora de "El segundo sexo", obra clave para el pensamiento feminista contemporáneo.</p>
+      <button class="btn" onclick="openModal('simone')">Leer más</button>
+    </div>
+
+    <div class="card">
+      <img src="img/sojourner-truth-full.jpg" alt="Sojourner Truth">
+      <h3>Sojourner Truth</h3>
+      <p>Activista afroamericana por los derechos civiles y de las mujeres, conocida por su discurso “¿Acaso no soy una mujer?”.</p>
+      <button class="btn" onclick="openModal('sojourner')">Leer más</button>
+    </div>
+
+    <div class="card">
+      <img src="img/Emmeline_Pankhurst,_seated_(1913).jpg" alt="Emmeline Pankhurst">
+      <h3>Emmeline Pankhurst</h3>
+      <p>Líder del movimiento sufragista británico que luchó por el derecho al voto de las mujeres a principios del siglo XX.</p>
+      <button class="btn" onclick="openModal('emmeline')">Leer más</button>
+    </div>
+
+    <div class="card">
+      <img src="img/raf,360x360,075,t,fafafa_ca443f4786.jpg" alt="Frida Kahlo">
+      <h3>Frida Kahlo</h3>
+      <p>Artista mexicana reconocida por su valentía y por plasmar la fuerza femenina en su arte.</p>
+      <button class="btn" onclick="openModal('frida')">Leer más</button>
+    </div>
+
+    <div class="card">
+      <img src="img/tum-13442-content-portrait-mobile-tiny.jpg" alt="Rigoberta Menchú">
+      <h3>Rigoberta Menchú</h3>
+      <p>Líder indígena guatemalteca y defensora de los derechos humanos, ganadora del Premio Nobel de la Paz.</p>
+      <button class="btn" onclick="openModal('rigoberta')">Leer más</button>
+    </div>
+
+    <div class="card">
+      <img src="img/FEMINISMO.jpeg" alt="Malala Yousafzai">
+      <h3>Malala Yousafzai</h3>
+      <p>Activista paquistaní por el derecho de las niñas a la educación y símbolo mundial de la resistencia femenina.</p>
+      <button class="btn" onclick="openModal('malala')">Leer más</button>
+    </div>
+
+    <div class="card">
+      <img src="img/GLORIA.jpg" alt="Gloria Steinem">
+      <h3>Gloria Steinem</h3>
+      <p>Periodista y activista, una de las figuras más importantes del movimiento feminista de los años 70.</p>
+      <button class="btn" onclick="openModal('gloria')">Leer más</button>
+    </div>
+
+  </div>
+
+  <!-- Modales -->
+  <div class="modal" id="simone"><div class="modal-content"><h2>Simone de Beauvoir</h2><p>Simone de Beauvoir (1908–1986) fue una filósofa francesa que con su obra “El segundo sexo” impulsó el análisis de la opresión femenina y el papel social de la mujer.</p><button class="close-btn" onclick="closeModal('simone')">Cerrar</button></div></div>
+  <div class="modal" id="sojourner"><div class="modal-content"><h2>Sojourner Truth</h2><p>Sojourner Truth (1797–1883) fue una exesclava y oradora apasionada que defendió los derechos de las mujeres y la igualdad racial en Estados Unidos.</p><button class="close-btn" onclick="closeModal('sojourner')">Cerrar</button></div></div>
+  <div class="modal" id="emmeline"><div class="modal-content"><h2>Emmeline Pankhurst</h2><p>Emmeline Pankhurst (1858–1928) fundó la Unión Social y Política de las Mujeres, liderando el movimiento sufragista británico con valor y determinación.</p><button class="close-btn" onclick="closeModal('emmeline')">Cerrar</button></div></div>
+  <div class="modal" id="frida"><div class="modal-content"><h2>Frida Kahlo</h2><p>Frida Kahlo (1907–1954) desafió las normas de su época, transformando su dolor en arte y su arte en un mensaje de poder femenino y libertad.</p><button class="close-btn" onclick="closeModal('frida')">Cerrar</button></div></div>
+  <div class="modal" id="rigoberta"><div class="modal-content"><h2>Rigoberta Menchú</h2><p>Rigoberta Menchú (nacida en 1959) luchó por los derechos de los pueblos indígenas y por la justicia social en Guatemala, recibiendo el Premio Nobel de la Paz en 1992.</p><button class="close-btn" onclick="closeModal('rigoberta')">Cerrar</button></div></div>
+  <div class="modal" id="malala"><div class="modal-content"><h2>Malala Yousafzai</h2><p>Malala (nacida en 1997) sobrevivió a un ataque talibán y se convirtió en símbolo mundial por la educación y los derechos de las niñas.</p><button class="close-btn" onclick="closeModal('malala')">Cerrar</button></div></div>
+  <div class="modal" id="gloria"><div class="modal-content"><h2>Gloria Steinem</h2><p>Gloria Steinem (nacida en 1934) fue una de las líderes del movimiento feminista en EE.UU., cofundadora de la revista "Ms." y defensora de la igualdad de género.</p><button class="close-btn" onclick="closeModal('gloria')">Cerrar</button></div></div>
+
+  <footer>
+    <div class="divider"></div>
+    <p class="quote">“El feminismo no busca tener poder sobre los hombres, sino poder sobre nosotras mismas.”</p>
+    <p class="tribute">Memoria a Mujeres Valientes</p>
+  </footer>
+
+  <script>
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+  </script>
+
+</body>
+</html>
